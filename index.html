@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alvorada Terapias — Site com SEO | Studio REVI</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════════════
+   STUDIO REVI — Design System Tokens
+   ══════════════════════════════════════════════════════ */
+:root {
+  --bg: #030917;
+  --surface: #0A1329;
+  --border: #1A243F;
+  --primary-deep: #1141BD;
+  --primary-light: #4AA6F7;
+  --text-main: #FFFFFF;
+  --text-muted: #94A3B8;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --gradient-brand: linear-gradient(135deg, #1141BD, #4AA6F7);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --shadow-glow: 0 0 30px rgba(74,166,247,.25);
+  --shadow-glow-lg: 0 0 60px rgba(74,166,247,.3);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text-main);
+  overflow-x: hidden;
+}
+
+/* ── Layout ────────────────────────────────────────── */
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+section {
+  padding: 100px 0;
+  position: relative;
+}
+section + section { border-top: 1px solid var(--border); }
+
+/* ── Orb backgrounds ───────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  pointer-events: none;
+  z-index: 0;
+}
+.orb-1 { width: 500px; height: 500px; background: rgba(17,65,189,.15); top: -200px; right: -200px; }
+.orb-2 { width: 400px; height: 400px; background: rgba(74,166,247,.1); bottom: -150px; left: -150px; }
+.orb-3 { width: 350px; height: 350px; background: rgba(16,185,129,.08); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+/* ── Typography ────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary-light);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--primary-light);
+}
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1px;
+}
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+}
+h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+p, li {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-muted);
+}
+strong { color: var(--text-main); font-weight: 600; }
+
+/* ── Badge ─────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(17,65,189,.2);
+  color: var(--primary-light);
+  border: 1px solid rgba(74,166,247,.15);
+}
+.badge-success { background: rgba(16,185,129,.12); color: var(--success); border-color: rgba(16,185,129,.2); }
+.badge-warning { background: rgba(245,158,11,.12); color: var(--warning); border-color: rgba(245,158,11,.2); }
+.badge-error   { background: rgba(239,68,68,.12);  color: var(--error);   border-color: rgba(239,68,68,.2); }
+
+/* ── Buttons ───────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+}
+.btn-primary:hover { box-shadow: var(--shadow-glow); transform: translateY(-2px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all .25s;
+  text-decoration: none;
+}
+.btn-outline:hover { border-color: var(--primary-light); color: var(--primary-light); }
+
+/* ── Cards ─────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all .3s;
+  position: relative;
+  z-index: 1;
+}
+.card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.3); border-color: rgba(74,166,247,.15); }
+
+.card-glass {
+  background: rgba(10,19,41,.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(26,36,63,.6);
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Grid layouts ──────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  section { padding: 64px 0; }
+}
+
+/* ── List styles ───────────────────────────────────── */
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(10,19,41,.5);
+  border: 1px solid var(--border);
+  transition: all .2s;
+}
+.check-list li:hover { border-color: rgba(74,166,247,.15); }
+.check-list .icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  margin-top: 2px;
+}
+.check-list .icon-check { background: rgba(16,185,129,.15); color: var(--success); }
+.check-list .icon-x     { background: rgba(239,68,68,.15);  color: var(--error); }
+.check-list .icon-dot   { background: rgba(74,166,247,.15); color: var(--primary-light); }
+
+/* ── Numbered cards ────────────────────────────────── */
+.num-card {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.num-card .num {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.num-card h3 { margin-bottom: 6px; }
+
+/* ── Comparison table ──────────────────────────────── */
+.comparison-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.comparison-col {
+  text-align: center;
+  padding: 24px;
+  border-radius: 16px;
+}
+.comparison-col.lp { background: linear-gradient(135deg, rgba(17,65,189,.15), rgba(74,166,247,.08)); border: 1px solid rgba(74,166,247,.2); }
+.comparison-col.site { background: linear-gradient(135deg, rgba(16,185,129,.1), rgba(16,185,129,.03)); border: 1px solid rgba(16,185,129,.2); }
+
+/* ── Divider ───────────────────────────────────────── */
+.divider {
+  width: 64px;
+  height: 3px;
+  background: var(--gradient-brand);
+  border-radius: 2px;
+  margin: 24px 0;
+}
+
+/* ── Hero ──────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#hero .orb-hero-1 { width: 600px; height: 600px; background: rgba(17,65,189,.2); top: -200px; right: -100px; }
+#hero .orb-hero-2 { width: 500px; height: 500px; background: rgba(74,166,247,.1); bottom: -200px; left: -100px; }
+#hero h1 { margin-bottom: 20px; }
+#hero p { max-width: 600px; margin: 0 auto 32px; font-size: 19px; }
+.hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Metric banner ─────────────────────────────────── */
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+.metric {
+  text-align: center;
+  padding: 24px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.metric .value {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 700;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.metric .label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Scroll indicator ──────────────────────────────── */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  animation: bounce 2s infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ── Progress nav ──────────────────────────────────── */
+.side-nav {
+  position: fixed;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.side-nav a {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: all .3s;
+  text-decoration: none;
+}
+.side-nav a.active, .side-nav a:hover {
+  background: var(--primary-light);
+  box-shadow: 0 0 12px rgba(74,166,247,.4);
+  transform: scale(1.3);
+}
+@media (max-width: 768px) { .side-nav { display: none; } }
+
+/* ── Footer ────────────────────────────────────────── */
+footer {
+  padding: 48px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+footer p { font-size: 14px; }
+
+/* ── Fade-in animations ────────────────────────────── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Text gradient ─────────────────────────────────── */
+.text-gradient {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+</style>
+</head>
+<body>
+
+<!-- Side navigation dots -->
+<nav class="side-nav" id="sideNav">
+  <a href="#hero" title="Capa"></a>
+  <a href="#impacto-lp" title="Landing Page"></a>
+  <a href="#site-institucional" title="Site Institucional"></a>
+  <a href="#quando-lp" title="Quando usar LP"></a>
+  <a href="#quando-site" title="Quando usar Site"></a>
+  <a href="#comparativo" title="Comparativo"></a>
+</nav>
+
+<!-- ════════════════════════════════════════════════════
+     HERO / CAPA
+     ════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="orb orb-hero-1"></div>
+  <div class="orb orb-hero-2"></div>
+  <div class="container">
+    <div class="fade-up">
+      <span class="badge" style="margin-bottom:24px;">Apresentado por Studio REVI</span>
+      <h1>Site com SEO<br><span class="text-gradient">Alvorada Terapias</span></h1>
+      <p>Entenda a diferença entre uma <strong>Landing Page com SEO</strong> e um <strong>Site Institucional com SEO</strong> e descubra qual estratégia é ideal para o seu momento.</p>
+      <div class="hero-buttons">
+        <a href="#impacto-lp" class="btn-primary">Explorar proposta ↓</a>
+        <a href="#comparativo" class="btn-outline">Ver comparativo</a>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none"><path d="M8 4v12m0 0l-4-4m4 4l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 1 — LANDING PAGE COM SEO
+     ════════════════════════════════════════════════════ -->
+<section id="impacto-lp">
+  <div class="orb orb-1"></div>
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">01 — Landing Page com SEO</span>
+      <h2>Impacto da<br>Landing Page com SEO</h2>
+      <div class="divider"></div>
+      <p style="max-width:700px;">O impacto dela é unir <strong>conversão direta</strong> com <strong>possibilidade de tráfego orgânico</strong>. Ela não depende somente de tráfego pago, mas ainda é mais limitada em SEO porque trabalha uma única página e, geralmente, uma intenção principal.</p>
+    </div>
+
+    <div style="margin-top:56px;" class="fade-up">
+      <h3 style="margin-bottom:20px;">Resultado esperado</h3>
+      <ul class="check-list">
+        <li><span class="icon icon-dot">●</span><span>Leads orgânicos para uma oferta específica.</span></li>
+        <li><span class="icon icon-dot">●</span><span>Melhor qualidade de tráfego orgânico.</span></li>
+        <li><span class="icon icon-dot">●</span><span>Mais conversões em uma página objetiva.</span></li>
+        <li><span class="icon icon-dot">●</span><span>Mais força para campanhas pagas, porque a página fica bem estruturada.</span></li>
+        <li><span class="icon icon-dot">●</span><span>Ranqueamento para uma palavra-chave principal ou variações próximas.</span></li>
+      </ul>
+    </div>
+
+    <div class="card-glass fade-up" style="margin-top:40px; text-align:center;">
+      <p style="font-size:14px; color:var(--text-muted); margin-bottom:8px;">Exemplo prático</p>
+      <h3>Uma landing page focada em <span class="text-gradient">"Terapia em São Paulo"</span></h3>
+      <p style="margin-top:12px;">Pode ranquear para essa palavra-chave e levar o visitante a ações como <strong>"Solicitar orçamento"</strong>, <strong>"Chamar no WhatsApp"</strong> ou <strong>"Agendar consulta"</strong>.</p>
+    </div>
+
+    <!-- Prós e Contras -->
+    <div class="grid-2" style="margin-top:56px;">
+      <div class="fade-up">
+        <span class="badge badge-success" style="margin-bottom:20px;">✓ Prós</span>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="num-card">
+            <div class="num">1</div>
+            <div><h3>Mais foco em conversão</h3><p>Ela é pensada para levar o usuário a uma ação específica.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">2</div>
+            <div><h3>Pode ranquear no Google</h3><p>Diferente de uma landing page comum, ela tem estrutura SEO para buscar tráfego orgânico.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">3</div>
+            <div><h3>Boa para serviços específicos</h3><p>Funciona bem quando você quer vender um serviço, produto, evento, mentoria ou oferta.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">4</div>
+            <div><h3>Mais simples de produzir</h3><p>Normalmente exige menos páginas, menos arquitetura e menos manutenção.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">5</div>
+            <div><h3>Tráfego pago + orgânico</h3><p>Ela pode receber anúncios e, ao mesmo tempo, ser preparada para aparecer no Google.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <span class="badge badge-error" style="margin-bottom:20px;">✕ Contras</span>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">1</div>
+            <div><h3>SEO mais limitado</h3><p>Por ser uma única página, ela tem menos capacidade de cobrir várias buscas.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">2</div>
+            <div><h3>Menos autoridade</h3><p>Ela não aprofunda tanto sobre empresa, serviços, dúvidas e áreas atendidas.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">3</div>
+            <div><h3>Menos escalável</h3><p>Se a empresa oferece vários serviços, uma única landing page pode ficar insuficiente.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">4</div>
+            <div><h3>Pode ficar longa demais</h3><p>Ao tentar colocar muito SEO, ela pode perder clareza e ficar pesada para conversão.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 2 — SITE INSTITUCIONAL COM SEO
+     ════════════════════════════════════════════════════ -->
+<section id="site-institucional">
+  <div class="orb orb-2"></div>
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">02 — Site Institucional com SEO</span>
+      <h2>O que é um Site<br>Institucional com SEO?</h2>
+      <div class="divider"></div>
+      <p style="max-width:700px;">Um <strong>site institucional com SEO</strong> é uma estrutura completa para posicionar a empresa no Google e fortalecer sua autoridade. Ele não trabalha apenas uma oferta. Ele cria uma base para a empresa <strong>ser encontrada por diferentes tipos de pesquisa e região</strong>.</p>
+    </div>
+
+    <div class="fade-up" style="margin-top:48px;">
+      <h3 style="margin-bottom:20px;">Estrutura típica</h3>
+      <div class="grid-3">
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">🏠</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Home</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">👤</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Sobre</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">⚡</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Serviços</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">📄</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Páginas de Serviço</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">💼</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Portfólio</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">⭐</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Depoimentos</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">📝</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Blog</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">❓</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">FAQ</p></div>
+        <div class="card" style="text-align:center;"><span style="font-size:24px;">📍</span><p style="margin-top:8px; font-size:14px; color:var(--text-main);">Áreas Atendidas</p></div>
+      </div>
+    </div>
+
+    <div class="fade-up" style="margin-top:56px;">
+      <h3 style="margin-bottom:20px;">Resultado esperado</h3>
+      <ul class="check-list">
+        <li><span class="icon icon-check">✓</span><span>Mais tráfego orgânico.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Mais páginas aparecendo no Google.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Mais autoridade para a marca.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Mais confiança antes do contato.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Mais leads vindos de diferentes buscas.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Melhor posicionamento local ou nacional.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Menor dependência de anúncios no longo prazo.</span></li>
+      </ul>
+    </div>
+
+    <!-- Prós e Contras -->
+    <div class="grid-2" style="margin-top:56px;">
+      <div class="fade-up">
+        <span class="badge badge-success" style="margin-bottom:20px;">✓ Prós</span>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="num-card">
+            <div class="num">1</div>
+            <div><h3>SEO forte e escalável</h3><p>Cada página pode atacar uma palavra-chave ou intenção diferente.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">2</div>
+            <div><h3>Mais autoridade</h3><p>O visitante entende quem é a empresa, o que ela faz e por que confiar.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">3</div>
+            <div><h3>Ranquear vários serviços</h3><p>Cada serviço pode ter sua própria página otimizada.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">4</div>
+            <div><h3>Fortalece a marca</h3><p>Aparece em buscas institucionais, comerciais, informativas e locais.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num">5</div>
+            <div><h3>Melhor para longo prazo</h3><p>Com manutenção e conteúdo, o site vira um ativo orgânico.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up">
+        <span class="badge badge-error" style="margin-bottom:20px;">✕ Contras</span>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">1</div>
+            <div><h3>Mais complexo</h3><p>Exige arquitetura, planejamento de páginas, hierarquia, conteúdo e links internos.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">2</div>
+            <div><h3>Resultado mais lento</h3><p>SEO institucional costuma ser uma construção de médio e longo prazo.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">3</div>
+            <div><h3>Custo maior</h3><p>Mais páginas e mais estratégia normalmente demanda mais investimento.</p></div>
+          </div>
+          <div class="num-card">
+            <div class="num" style="background:linear-gradient(135deg, #EF4444, #F97316);">4</div>
+            <div><h3>Conversão menos direta</h3><p>Como o usuário tem mais caminhos, a conversão precisa ser bem pensada em cada página.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 3 — QUANDO USAR LANDING PAGE
+     ════════════════════════════════════════════════════ -->
+<section id="quando-lp">
+  <div class="orb orb-3"></div>
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">03 — Quando usar</span>
+      <h2>Quando usar<br><span class="text-gradient">Landing Page com SEO?</span></h2>
+      <div class="divider"></div>
+      <p style="margin-bottom:40px;">Use quando o objetivo for:</p>
+    </div>
+
+    <div class="grid-2 fade-up">
+      <ul class="check-list">
+        <li><span class="icon icon-dot">→</span><span>Vender uma <strong>oferta específica</strong>.</span></li>
+        <li><span class="icon icon-dot">→</span><span>Validar um serviço.</span></li>
+        <li><span class="icon icon-dot">→</span><span>Captar leads para uma solução.</span></li>
+      </ul>
+      <ul class="check-list">
+        <li><span class="icon icon-dot">→</span><span>Trabalhar uma <strong>palavra-chave específica</strong>.</span></li>
+        <li><span class="icon icon-dot">→</span><span>Criar uma página de campanha que também possa ranquear.</span></li>
+        <li><span class="icon icon-dot">→</span><span>Ter uma estrutura mais simples, mas otimizada.</span></li>
+      </ul>
+    </div>
+
+    <div class="card fade-up" style="margin-top:48px; text-align:center; border-color:rgba(74,166,247,.2); background: linear-gradient(135deg, rgba(17,65,189,.08), rgba(10,19,41,1));">
+      <p style="font-size:13px; text-transform:uppercase; letter-spacing:2px; color:var(--primary-light); margin-bottom:12px;">Exemplo ideal</p>
+      <h3 style="font-size:28px;">Uma página única para vender<br><span class="text-gradient">"Terapia em São Paulo"</span></h3>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     SLIDE 4 — QUANDO USAR SITE INSTITUCIONAL
+     ════════════════════════════════════════════════════ -->
+<section id="quando-site">
+  <div class="orb orb-1"></div>
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label">04 — Quando usar</span>
+      <h2>Quando usar<br><span class="text-gradient">Site Institucional com SEO?</span></h2>
+      <div class="divider"></div>
+      <p style="margin-bottom:40px;">Use quando o objetivo for:</p>
+    </div>
+
+    <div class="grid-2 fade-up">
+      <ul class="check-list">
+        <li><span class="icon icon-check">✓</span><span>Posicionar uma empresa no Google.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Mostrar vários serviços.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Construir autoridade.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Ter presença orgânica recorrente.</span></li>
+      </ul>
+      <ul class="check-list">
+        <li><span class="icon icon-check">✓</span><span>Ranquear para <strong>várias palavras-chave</strong>.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Criar uma base digital mais completa.</span></li>
+        <li><span class="icon icon-check">✓</span><span>Reduzir dependência de tráfego pago no futuro.</span></li>
+      </ul>
+    </div>
+
+    <div class="card fade-up" style="margin-top:48px; text-align:center; border-color:rgba(16,185,129,.2); background: linear-gradient(135deg, rgba(16,185,129,.06), rgba(10,19,41,1));">
+      <p style="font-size:13px; text-transform:uppercase; letter-spacing:2px; color:var(--success); margin-bottom:12px;">Exemplo ideal</p>
+      <h3 style="font-size:28px;">Um site completo para uma empresa<br>com páginas separadas para cada serviço.</h3>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════
+     COMPARATIVO VISUAL
+     ════════════════════════════════════════════════════ -->
+<section id="comparativo">
+  <div class="orb orb-2"></div>
+  <div class="container">
+    <div class="fade-up" style="text-align:center;">
+      <span class="section-label" style="justify-content:center;">05 — Comparativo</span>
+      <h2>Resumo Visual</h2>
+      <div class="divider" style="margin:24px auto;"></div>
+    </div>
+
+    <div class="comparison-header fade-up">
+      <div class="comparison-col lp">
+        <span class="badge" style="margin-bottom:12px;">Landing Page</span>
+        <h3>Foco em conversão</h3>
+        <p style="font-size:14px;">Uma página, uma oferta, uma ação.</p>
+      </div>
+      <div class="comparison-col site">
+        <span class="badge badge-success" style="margin-bottom:12px;">Site Institucional</span>
+        <h3>Foco em autoridade</h3>
+        <p style="font-size:14px;">Várias páginas, vários serviços, presença completa.</p>
+      </div>
+    </div>
+
+    <div class="metric-row fade-up">
+      <div class="metric">
+        <div class="value">1</div>
+        <div class="label">Página (LP)</div>
+      </div>
+      <div class="metric">
+        <div class="value">10+</div>
+        <div class="label">Páginas (Site)</div>
+      </div>
+      <div class="metric">
+        <div class="value">1</div>
+        <div class="label">Palavra-chave (LP)</div>
+      </div>
+      <div class="metric">
+        <div class="value">∞</div>
+        <div class="label">Palavras-chave (Site)</div>
+      </div>
+    </div>
+
+    <!-- CTA final -->
+    <div class="card-glass fade-up" style="margin-top:64px; text-align:center; padding:48px;">
+      <h2 style="font-size:32px; margin-bottom:16px;">Qual é o melhor caminho<br>para a <span class="text-gradient">Alvorada Terapias</span>?</h2>
+      <p style="max-width:500px; margin:0 auto 32px;">Vamos conversar e definir juntos a estratégia ideal para o seu momento e objetivos.</p>
+      <a href="#" class="btn-primary" style="font-size:18px; padding:16px 36px;">Falar com o Studio REVI →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="color:var(--text-muted);">Studio REVI &mdash; Design, Código & Estratégia Digital</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════
+     SCRIPTS
+     ══════════════════════════════════════════════════ -->
+<script>
+// Fade-in on scroll — robust observer with rootMargin fallback
+const fadeEls = document.querySelectorAll('.fade-up');
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  fadeEls.forEach(el => observer.observe(el));
+
+  // Fallback: if after 1.5s some elements in viewport are still hidden, reveal them
+  setTimeout(() => {
+    fadeEls.forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) {
+        el.classList.add('visible');
+      }
+    });
+  }, 1500);
+} else {
+  // No IntersectionObserver support — show everything
+  fadeEls.forEach(el => el.classList.add('visible'));
+}
+
+// Side nav active state
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.side-nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (scrollY >= s.offsetTop - 300) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
